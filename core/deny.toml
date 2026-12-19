@@ -29,6 +29,39 @@ confidence-threshold = 0.9
 # The list is the policy, not an inventory: allowed licenses need not be in use yet.
 unused-allowed-license = "allow"
 
+# UniFFI (spec D-01) is MPL-2.0: file-level copyleft that only obliges sharing changes to its
+# own files. Allowed for the UniFFI crates only; to be confirmed in the legal review (O-08).
+[[licenses.exceptions]]
+crate = "uniffi"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_bindgen"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_build"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_core"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_internal_macros"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_macros"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_meta"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_parse_rs"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_pipeline"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_udl"
+allow = ["MPL-2.0"]
+
 [licenses.private]
 # Workspace crates are not published and have no license until O-10 is decided.
 ignore = true
@@ -38,6 +71,10 @@ multiple-versions = "deny"
 wildcards = "deny"
 allow-wildcard-paths = true
 # Crypto libraries are reviewed through ups-crypto only (spec §4.4); OpenSSL is not part of the profile.
+skip = [
+  # goblin (used only by the uniffi-bindgen build tool) still depends on syn 2.
+  { crate = "syn@2", reason = "uniffi_bindgen -> goblin -> scroll_derive pins syn 2; build tool only" },
+]
 deny = [
   { name = "openssl", reason = "not part of crypto profile UPS-MVP-1 (D-09)" },
   { name = "openssl-sys", reason = "not part of crypto profile UPS-MVP-1 (D-09)" },

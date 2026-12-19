@@ -46,3 +46,28 @@ Decyzje otwarte ze specyfikacji (O-01…O-13) są zapisywane tutaj po ich zamkni
   `unsafe`. Wersja jest przypięta dokładnie (`=1.9.1`) do najnowszej wersji objętej
   zaimportowanymi audytami `safe-to-deploy` w `cargo vet`. Podniesienie wersji wymaga audytu
   różnicy albo nowego importu.
+
+## DEV-04: `unsafe` w `ups-ffi`
+
+- **Status:** przyjęta (P0).
+- **Kontekst:** kod generowany przez UniFFI z pliku UDL deklaruje granicę FFI
+  (`#[unsafe(no_mangle)] extern "C"`) i musi leżeć w korzeniu crate'u. Lint `unsafe_code` zgłasza
+  te deklaracje, a atrybut `allow` na wywołaniu makra nie działa, więc `#![deny(unsafe_code)]` na
+  poziomie crate'u uniemożliwia kompilację.
+- **Decyzja:** korzeń `ups-ffi` (`src/lib.rs`) zawiera wyłącznie deklaracje modułów, reeksporty i
+  `uniffi::include_scaffolding!`. Każdy ręcznie pisany moduł zaczyna się od
+  `#![forbid(unsafe_code)]`. Test architektury sprawdza obie reguły.
+
+## DEV-05: licencja UniFFI i zaufani wydawcy w `cargo vet`
+
+- **Status:** przyjęta (P0), licencja do potwierdzenia w analizie prawnej (O-08).
+- **Decyzja:**
+  - UniFFI (D-01) jest na licencji MPL-2.0 (copyleft na poziomie pliku). `cargo-deny` dopuszcza
+    MPL-2.0 wyłącznie dla crate'ów `uniffi*`; dla pozostałych zależności obowiązuje lista
+    licencji permisywnych.
+  - Narzędzie `uniffi-bindgen` jest narzędziem budowania i ma w `cargo vet` kryterium
+    `safe-to-run`; zależności wysyłane w aplikacji wymagają `safe-to-deploy`.
+  - `cargo vet` ufa wydawcom, którym ufają jednocześnie Mozilla i Bytecode Alliance (m.in.
+    dtolnay, epage, BurntSushi, sunfishcode, Manishearth, Darksonn, kennykerr, rust-lang-owner).
+    Pozostałe nowe zależności mają wyjątki (`exemptions`) do audytu przed zamknięciem P9.
+  - `syn` w wersji 2 obok 3 jest dopuszczony, bo wciąga go tylko `uniffi-bindgen` (przez `goblin`).
