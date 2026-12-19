@@ -8,23 +8,38 @@ use std::process::Command;
 
 use serde_json::Value;
 
-/// Allowed internal dependencies of every core crate (spec section 2.2).
+/// Allowed internal dependencies of every core crate (spec section 2.2, plus `ups-ports` and
+/// `ups-testkit`, see spec/decisions.md DEV-01).
 const ALLOWED: &[(&str, &[&str])] = &[
+    ("ups-ports", &[]),
     ("ups-crypto", &[]),
-    ("ups-audit", &["ups-crypto"]),
-    ("ups-keys", &["ups-crypto", "ups-audit"]),
-    ("ups-vault", &["ups-crypto", "ups-keys"]),
-    ("ups-dbar", &["ups-keys", "ups-audit"]),
-    ("ups-policy", &["ups-dbar"]),
+    ("ups-audit", &["ups-ports", "ups-crypto"]),
+    ("ups-keys", &["ups-ports", "ups-crypto", "ups-audit"]),
+    ("ups-vault", &["ups-ports", "ups-crypto", "ups-keys"]),
+    ("ups-dbar", &["ups-ports", "ups-keys", "ups-audit"]),
+    ("ups-policy", &["ups-ports", "ups-dbar"]),
     (
         "ups-credentials",
-        &["ups-crypto", "ups-keys", "ups-vault", "ups-policy"],
+        &[
+            "ups-ports",
+            "ups-crypto",
+            "ups-keys",
+            "ups-vault",
+            "ups-policy",
+        ],
     ),
-    ("ups-access", &["ups-keys", "ups-vault", "ups-policy"]),
-    ("ups-recovery", &["ups-crypto", "ups-keys", "ups-vault"]),
+    (
+        "ups-access",
+        &["ups-ports", "ups-keys", "ups-vault", "ups-policy"],
+    ),
+    (
+        "ups-recovery",
+        &["ups-ports", "ups-crypto", "ups-keys", "ups-vault"],
+    ),
     (
         "ups-ffi",
         &[
+            "ups-ports",
             "ups-crypto",
             "ups-keys",
             "ups-vault",
@@ -35,6 +50,11 @@ const ALLOWED: &[(&str, &[&str])] = &[
             "ups-access",
             "ups-recovery",
         ],
+    ),
+    // Test doubles may implement any port, but nothing ships with them (see the test below).
+    (
+        "ups-testkit",
+        &["ups-ports", "ups-crypto", "ups-keys", "ups-dbar"],
     ),
 ];
 
@@ -218,6 +238,17 @@ fn nothing_depends_on_the_ffi_facade() {
         assert!(
             !deps.contains("ups-ffi"),
             "{name} must not depend on ups-ffi (spec section 2.4)"
+        );
+    }
+}
+
+#[test]
+fn test_doubles_are_never_a_normal_dependency() {
+    let ws = load_workspace();
+    for (name, deps) in &ws.direct {
+        assert!(
+            !deps.contains("ups-testkit"),
+            "{name} depends on ups-testkit; use it only under [dev-dependencies]"
         );
     }
 }

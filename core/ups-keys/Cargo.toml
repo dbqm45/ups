@@ -12,3 +12,7 @@ workspace = true
 [dependencies]
 ups-crypto.workspace = true
 ups-audit.workspace = true
+ups-ports.workspace = true
+
+[dev-dependencies]
+ups-testkit.workspace = true

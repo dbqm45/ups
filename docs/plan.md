@@ -100,11 +100,12 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 
 ### Porty i zamienniki
 
-- [ ] Zdefiniować w Rust traity portów z §7.3: `KeyProviderA`, `KeyProviderB`/`TokenSession`, `SignalSource`, `HttpPort`, `RelayPort`, `BlobStore`, `Clock`
-- [ ] Programowy `KeyProviderA` (P-256, ML-KEM-768, ML-DSA-65 w pamięci) do testów I
-- [ ] `BlobStore` w pamięci i na dysku (zapis atomowy) do testów
-- [ ] `Clock` sterowany z testu (przyspieszanie czasu dla TA-24, TA-42)
-- [ ] `SignalSource` z wstrzykiwaniem sygnałów
+- [x] Zdefiniować w Rust traity portów z §7.3: `KeyProviderA`, `KeyProviderB`/`TokenSession`, `SignalSource`, `HttpPort`, `RelayPort`, `BlobStore`, `Clock`
+- [ ] Programowy `KeyProviderA` (P-256, ML-KEM-768, ML-DSA-65 w pamięci) do testów I — wymaga prymitywów z P1
+- [ ] Programowy `HttpPort` i `RelayPort` (odpowiedzi skryptowane, rejestrowanie ruchu dla TA-17)
+- [x] `BlobStore` w pamięci i na dysku (zapis atomowy) do testów
+- [x] `Clock` sterowany z testu (przyspieszanie czasu dla TA-24, TA-42)
+- [x] `SignalSource` z wstrzykiwaniem sygnałów
 
 ### token-sim (szkielet)
 
@@ -133,7 +134,7 @@ Zamyka: TA-01, TA-02, TA-08.
 ### Fundament
 
 - [ ] Wybrać i przypiąć bibliotekę (D-09: `aws-lc-rs`); sprawdzić dostępność ML-KEM-768, ML-DSA-65, X25519, Ed25519, P-256 i opisać luki w `spec/decisions.md`
-- [ ] Typ `SecretBytes`: zerowanie przy zwolnieniu, brak `Debug`/`Display`/`Serialize` (§4.4 pkt 5) + test kompilacji negatywnej
+- [x] Typ `SecretBytes`: zerowanie przy zwolnieniu, brak `Debug`/`Display`/`Serialize` (§4.4 pkt 5) + test kompilacji negatywnej
 - [ ] Port losowości (`Rng`) wstrzykiwany do funkcji, z deterministyczną implementacją do testów (§2.4 pkt 3)
 - [ ] Stała `PROFILE_ID = "UPS-MVP-1"` i odrzucanie nieznanego `profile_id`/`format_version` (§4.4 pkt 2)
 
@@ -431,7 +432,7 @@ Zamyka: TA-23, TA-24, TA-25, TA-28.
 
 ### `ups-dbar`
 
-- [ ] Typy `Signal` z katalogiem §8.1 (SIG-A-01 … SIG-A-13, SIG-B-01 … SIG-B-07, SIG-X-01)
+- [x] Typy `Signal` z katalogiem §8.1 (SIG-A-01 … SIG-A-13, SIG-B-01 … SIG-B-07, SIG-X-01)
 - [ ] Funkcja przejść `(stan, zdarzenie, czas) → (stan, akcje)` dla jednej bariery (§8.2)
 - [ ] Reguła eskalacji 1: dwa różne sygnały poziomu 1 w 24 h → poziom 2
 - [ ] Reguła eskalacji 2: sygnał poziomu 2 w 7 dni po RESUME → poziom 3

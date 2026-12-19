@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = [
+  "ups-ports",
   "ups-crypto",
   "ups-audit",
   "ups-keys",
@@ -11,6 +12,7 @@ members = [
   "ups-access",
   "ups-recovery",
   "ups-ffi",
+  "ups-testkit",
   "arch-tests",
 ]
 
@@ -23,6 +25,10 @@ rust-version = "1.97"
 publish = false
 
 [workspace.dependencies]
+ups-ports = { path = "ups-ports" }
+ups-testkit = { path = "ups-testkit" }
+# Pinned to the newest version covered by imported safe-to-deploy audits (cargo vet).
+zeroize = { version = "=1.9.1", default-features = false, features = ["alloc"] }
 ups-crypto = { path = "ups-crypto" }
 ups-audit = { path = "ups-audit" }
 ups-keys = { path = "ups-keys" }

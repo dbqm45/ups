@@ -1,0 +1,12 @@
+[package]
+name = "ups-ports"
+description = "Platform ports for I/O shared by core crates: storage, HTTP, alarm relay, clock."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

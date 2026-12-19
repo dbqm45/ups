@@ -12,3 +12,4 @@ workspace = true
 [dependencies]
 ups-keys.workspace = true
 ups-audit.workspace = true
+ups-ports.workspace = true
