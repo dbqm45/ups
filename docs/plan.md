@@ -64,13 +64,14 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 
 ### Łańcuch dostaw (§2.4 pkt 8)
 
+- [ ] Przypiąć akcje GitHub do pełnych SHA commitów (teraz tagi `@v4`)
 - [ ] Dodać `cargo-deny` (licencje, znane podatności, zakaz duplikatów) z konfiguracją `deny.toml`
 - [ ] Dodać `cargo-vet` z początkowym zestawem audytów
 - [ ] Zapewnić odtwarzalną kompilację rdzenia (`Cargo.lock` w repozytorium, `--locked`, sprawdzenie dwóch kompilacji tej samej rewizji w CI)
 
 ### CI
 
-- [ ] Workflow CI: `fmt`, `clippy`, `test` dla `core/` na Linuksie
+- [x] Workflow CI: `fmt`, `clippy`, `test` dla `core/` na Linuksie
 - [ ] Workflow CI: `cargo-deny` i `cargo-vet`
 - [ ] Workflow CI: kompilacja rdzenia na target Androida (`aarch64-linux-android`) przez `cargo-ndk`
 - [ ] Workflow CI: kompilacja rdzenia na targety iOS (`aarch64-apple-ios`, `aarch64-apple-ios-sim`) na runnerze macOS **[mac]**
