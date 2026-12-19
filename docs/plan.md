@@ -69,7 +69,7 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 - [x] Workflow CI: `cargo-deny` i `cargo-vet`
 - [x] Dodać `cargo-deny` (licencje, znane podatności, zakaz duplikatów) z konfiguracją `deny.toml`
 - [x] Dodać `cargo-vet` z początkowym zestawem audytów (importy: Mozilla, Google, Bytecode Alliance)
-- [ ] Zapewnić odtwarzalną kompilację rdzenia (`Cargo.lock` w repozytorium, `--locked`, sprawdzenie dwóch kompilacji tej samej rewizji w CI)
+- [x] Zapewnić odtwarzalną kompilację rdzenia (`Cargo.lock` w repozytorium, `--locked`, sprawdzenie dwóch kompilacji tej samej rewizji w CI)
 
 ### CI
 
