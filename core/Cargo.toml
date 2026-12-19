@@ -34,6 +34,8 @@ ups-testkit = { path = "ups-testkit" }
 zeroize = { version = "=1.9.1", default-features = false, features = ["alloc"] }
 # Crypto library of the profile (D-09, DEV-10). Only ups-crypto may depend on it.
 aws-lc-rs = { version = "=1.20.0", default-features = false, features = ["aws-lc-sys"] }
+# The exact version aws-lc-rs links; used only by ups-crypto/src/aws_lc_ext.rs (DEV-10).
+aws-lc-sys = { version = "=0.48.0", default-features = false }
 ups-crypto = { path = "ups-crypto" }
 ups-audit = { path = "ups-audit" }
 ups-keys = { path = "ups-keys" }

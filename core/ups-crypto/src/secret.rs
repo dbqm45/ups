@@ -43,6 +43,11 @@ impl SecretBytes {
         &self.0
     }
 
+    /// Write access, for filling a secret buffer in place (e.g. from the crypto library).
+    pub(crate) fn expose_mut(&mut self) -> &mut [u8] {
+        &mut self.0
+    }
+
     /// Length in bytes.
     pub fn len(&self) -> usize {
         self.0.len()

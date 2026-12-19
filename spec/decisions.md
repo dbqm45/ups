@@ -115,6 +115,9 @@ Decyzje otwarte ze specyfikacji (O-01…O-13) są zapisywane tutaj po ich zamkni
     gdy w tych crate'ach nie ma jeszcze gałęzi, sprawdzenie przechodzi. Raport lcov jest
     artefaktem joba.
   - Datę nightly podnosimy świadomie, osobnym PR.
+  - Z metryki wyłączony jest tylko shim AWS-LC `ups-crypto/src/aws_lc_ext.rs`: jego pozostałe
+    gałęzie to awarie alokacji i biblioteki, których testy nie wywołają; weryfikują go wektory
+    ACVP (DEV-10). Każde kolejne wyłączenie wymaga wpisu tutaj.
 
 ## DEV-09: porty platformy przez obce traity UniFFI
 
@@ -148,8 +151,8 @@ Decyzje otwarte ze specyfikacji (O-01…O-13) są zapisywane tutaj po ich zamkni
 
 ## DEV-10: `aws-lc-rs` jako biblioteka profilu UPS-MVP-1 i jej luki
 
-- **Status:** biblioteka przyjęta (P1, D-09); sposób uzupełnienia luk **otwarty**, do decyzji
-  właściciela projektu i kryptografa (§4.5).
+- **Status:** przyjęta (P1, D-09). Luki 1 i 2 uzupełnia wariant A (decyzja właściciela
+  projektu); do potwierdzenia przez kryptografa (§4.5).
 - **Decyzja:** `ups-crypto` zależy od `aws-lc-rs =1.20.0` (backend `aws-lc-sys 0.48.0`, bez
   wariantu FIPS, bez funkcji `unstable`). Tylko `ups-crypto` może z niej korzystać (test
   architektury). Wersja jest przypięta dokładnie; podniesienie to osobny PR z ponownym
@@ -183,3 +186,22 @@ Decyzje otwarte ze specyfikacji (O-01…O-13) są zapisywane tutaj po ich zamkni
   - **C.** Zgłoszenie do `aws-lc-rs` (publiczne `from_seed` dla ML-KEM i SHAKE) i tymczasowo A
     albo B, usuwane po wydaniu.
 - **Rekomendacja:** C z A jako stanem przejściowym.
+- **Realizacja wariantu A:**
+  - Moduł `core/ups-crypto/src/aws_lc_ext.rs` (zamiast osobnego crate'u: `ups-crypto` już ma
+    `deny(unsafe_code)` właśnie po to, by FFI do biblioteki mogło dostać zgodę lokalnie). Test
+    architektury pilnuje, że żaden inny plik `ups-crypto` nie zawiera `unsafe`.
+  - `ml_kem_768_keypair_from_seed(d || z)` przez `EVP_PKEY_keygen_deterministic` oraz
+    `shake256` przez `EVP_DigestInit_ex(EVP_shake256)` i `EVP_DigestFinalXOF`. Obiekty AWS-LC
+    mają strażników zwalniających je na każdej ścieżce; AWS-LC zeruje pamięć w `OPENSSL_free`,
+    a klucz dekapsulacji trafia od razu do `SecretBytes`.
+  - `aws-lc-sys =0.48.0` jest bezpośrednią zależnością `ups-crypto` w tej samej wersji, którą
+    linkuje `aws-lc-rs`. `EVP_PKEY_keygen_deterministic` jest w bibliotece na każdym targecie,
+    ale `aws-lc-sys` deklaruje ją tylko w zestawie `all-bindings`, który nie ma gotowych
+    deklaracji dla iOS. Moduł deklaruje więc tę jedną funkcję sam, według nagłówka
+    `kem_deterministic_api.h`, z nazwą symbolu z prefiksem wersji; zmiana wersji
+    `aws-lc-sys` kończy się błędem linkowania, a nie wywołaniem innej funkcji.
+  - Testy KAT: wszystkie 25 przypadków ACVP ML-KEM-768 `keyGen` (potwierdza kolejność
+    `d || z`) i 60 przypadków ACVP SHAKE-256 (`spec/test-vectors/acvp/`). Klucze z ziarna
+    importują się do `aws-lc-rs` i działają z jego enkapsulacją i dekapsulacją.
+  - Gałęzie obsługujące awarie alokacji i biblioteki nie dają się wywołać w testach, więc ten
+    plik nie wchodzi do progu pokrycia gałęzi (DEV-08).

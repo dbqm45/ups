@@ -1,6 +1,6 @@
 //! `unsafe` is forbidden in the core. Exceptions:
-//! - `ups-crypto` denies it instead, so zeroization or FFI to the crypto library can allow it
-//!   per item, with a justification;
+//! - `ups-crypto` denies it instead, and only its AWS-LC shim `src/aws_lc_ext.rs` (DEV-10) may
+//!   allow it;
 //! - `ups-ffi` hosts the UniFFI-generated FFI boundary at its crate root: the root may contain
 //!   no hand-written `unsafe`, and every other module of the crate forbids it.
 
@@ -86,4 +86,30 @@ fn every_core_crate_declares_its_unsafe_policy() {
         checked >= 12,
         "expected at least 12 core crates, found {checked}"
     );
+}
+
+#[test]
+fn only_the_aws_lc_shim_uses_unsafe_in_ups_crypto() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../ups-crypto/src");
+    let shim = dir.join("aws_lc_ext.rs");
+    let mut files = Vec::new();
+    rust_files(&dir, &mut files);
+    for file in files.iter().filter(|f| **f != shim) {
+        let source = fs::read_to_string(file).unwrap();
+        assert!(
+            !code_lines(&source).any(|l| {
+                [
+                    "unsafe {",
+                    "unsafe fn",
+                    "unsafe impl",
+                    "unsafe extern",
+                    "allow(unsafe_code)",
+                ]
+                .iter()
+                .any(|p| l.contains(p))
+            }),
+            "{} must not contain unsafe code; only ups-crypto/src/aws_lc_ext.rs may (DEV-10)",
+            file.display()
+        );
+    }
 }
