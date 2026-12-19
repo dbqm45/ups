@@ -104,7 +104,7 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 
 - [x] Zdefiniować w Rust traity portów z §7.3: `KeyProviderA`, `KeyProviderB`/`TokenSession`, `SignalSource`, `HttpPort`, `RelayPort`, `BlobStore`, `Clock`
 - [ ] Programowy `KeyProviderA` (P-256, ML-KEM-768, ML-DSA-65 w pamięci) do testów I — wymaga prymitywów z P1
-- [ ] Programowy `HttpPort` i `RelayPort` (odpowiedzi skryptowane, rejestrowanie ruchu dla TA-17)
+- [x] Programowy `HttpPort` i `RelayPort` (odpowiedzi skryptowane, rejestrowanie ruchu dla TA-17)
 - [x] `BlobStore` w pamięci i na dysku (zapis atomowy) do testów
 - [x] `Clock` sterowany z testu (przyspieszanie czasu dla TA-24, TA-42)
 - [x] `SignalSource` z wstrzykiwaniem sygnałów

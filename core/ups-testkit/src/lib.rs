@@ -8,10 +8,14 @@
 
 mod block_on;
 mod clock;
+mod http;
+mod relay;
 mod signals;
 mod storage;
 
 pub use block_on::block_on;
 pub use clock::ManualClock;
+pub use http::{ScriptedHttp, response};
+pub use relay::{MemoryRelay, RelayEvent};
 pub use signals::InjectedSignalSource;
 pub use storage::{DirBlobStore, MemoryBlobStore};
