@@ -1,0 +1,79 @@
+// Foreign traits mirroring core ports. Implemented in Python by tests/foreign_ports.py, as the
+// Swift adapters will implement them. Never shipped.
+namespace ffi_probe {
+  // Writes `data` to `path` and reads it back through the core BlobStore trait.
+  [Throws=PortFailure]
+  bytes? blob_roundtrip(BlobStorePort store, string path, bytes data);
+
+  // Sends a GET through the core HttpPort trait and returns the status code.
+  [Async, Throws=PortFailure]
+  u16 http_status(HttpPortFfi http, string url);
+
+  // Opens a session, calls it `calls` times and drops it; returns the last answer.
+  [Async, Throws=PortFailure]
+  bytes token_exchange(TokenProviderPort provider, bytes request, u32 calls);
+};
+
+// Errors thrown by foreign code must carry fields (a non-flat error).
+[Error]
+interface PortFailure {
+  UserCancelled();
+  Network(string message);
+  Storage(string message);
+  Internal(string message);
+};
+
+enum Protection { "Complete", "CompleteUntilFirstUserAuthentication" };
+
+dictionary HttpRequestFfi {
+  string method;
+  string url;
+  sequence<Header> headers;
+  bytes body;
+};
+
+dictionary HttpResponseFfi {
+  u16 status;
+  sequence<Header> headers;
+  bytes body;
+};
+
+dictionary Header {
+  string name;
+  string value;
+};
+
+[Trait, WithForeign]
+interface BlobStorePort {
+  [Throws=PortFailure]
+  bytes? read(string path);
+  [Throws=PortFailure]
+  void write_atomic(string path, bytes data, Protection protection);
+  [Throws=PortFailure]
+  sequence<string> list(string prefix);
+  [Throws=PortFailure]
+  void delete(string path);
+};
+
+[Trait, WithForeign]
+interface HttpPortFfi {
+  [Async, Throws=PortFailure]
+  HttpResponseFfi send(HttpRequestFfi request);
+};
+
+// Shape of KeyProviderB::open_session (DEV-02). The session is a foreign object and releasing it
+// ends the NFC session. Opening is synchronous: UniFFI 0.33 cannot return a foreign object from a
+// foreign async method, so the wait for the token is the session's async `connect`.
+[Trait, WithForeign]
+interface TokenProviderPort {
+  [Throws=PortFailure]
+  TokenSessionPort open_session();
+};
+
+[Trait, WithForeign]
+interface TokenSessionPort {
+  [Async, Throws=PortFailure]
+  void connect();
+  [Async, Throws=PortFailure]
+  bytes exchange(bytes request);
+};

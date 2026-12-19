@@ -1,0 +1,26 @@
+[package]
+name = "ffi-probe"
+description = "Prototype, never shipped: checks that core ports can be implemented in Swift/Kotlin through UniFFI foreign traits (DEV-02)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["lib", "cdylib"]
+name = "ffi_probe"
+
+[dependencies]
+uniffi = { workspace = true, features = ["macro-scaffolding"] }
+# The scaffolding of foreign traits with async methods expands to `#[async_trait::async_trait]`.
+async-trait = "0.1"
+ups-ports.workspace = true
+
+[dev-dependencies]
+ups-testkit.workspace = true
+
+[build-dependencies]
+uniffi = { workspace = true, features = ["build"] }
