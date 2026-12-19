@@ -127,6 +127,9 @@ dependencies = [
 [[package]]
 name = "ups-crypto"
 version = "0.0.0"
+dependencies = [
+ "zeroize",
+]
 
 [[package]]
 name = "ups-dbar"
@@ -134,6 +137,7 @@ version = "0.0.0"
 dependencies = [
  "ups-audit",
  "ups-keys",
+ "ups-ports",
 ]
 
 [[package]]
@@ -157,6 +161,8 @@ version = "0.0.0"
 dependencies = [
  "ups-audit",
  "ups-crypto",
+ "ups-ports",
+ "ups-testkit",
 ]
 
 [[package]]
@@ -165,6 +171,10 @@ version = "0.0.0"
 dependencies = [
  "ups-dbar",
 ]
+
+[[package]]
+name = "ups-ports"
+version = "0.0.0"
 
 [[package]]
 name = "ups-recovery"
@@ -176,12 +186,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "ups-testkit"
+version = "0.0.0"
+dependencies = [
+ "ups-dbar",
+ "ups-ports",
+]
+
+[[package]]
 name = "ups-vault"
 version = "0.0.0"
 dependencies = [
  "ups-crypto",
  "ups-keys",
 ]
+
+[[package]]
+name = "zeroize"
+version = "1.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
 
 [[package]]
 name = "zmij"

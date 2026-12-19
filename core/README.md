@@ -6,6 +6,7 @@ implemented by the platform.
 
 | Crate | Responsibility | Depends on |
 |---|---|---|
+| `ups-ports` | Platform ports for I/O: `BlobStore`, `HttpPort`, `RelayPort`, `Clock`, `PortError` (DEV-01) | – |
 | `ups-crypto` | Crypto profile UPS-MVP-1; the only caller of the crypto library | – |
 | `ups-audit` | Hash-chained event log | crypto |
 | `ups-keys` | Key model, key registry, `KeyProviderA` / `KeyProviderB` ports | crypto, audit |
@@ -16,6 +17,10 @@ implemented by the platform.
 | `ups-access` | Passkeys (WebAuthn), account rebinding | keys, vault, policy |
 | `ups-recovery` | 2-of-3 Shamir, recovery kit, backup package | crypto, keys, vault |
 | `ups-ffi` | UniFFI facade, the only API visible to platforms | all |
+| `ups-testkit` | Software doubles of the ports for tests; dev-dependency only | ports, crypto, keys, dbar |
+
+Every crate except `ups-crypto` may also depend on `ups-ports`. Barrier ports live in
+`ups-keys::ports`, the `SignalSource` port in `ups-dbar`. Decisions: `spec/decisions.md`.
 
 ```bash
 cargo test --workspace --locked
