@@ -8,6 +8,7 @@ on:
       - "core/**"
       - "rustfmt.toml"
       - "scripts/check-core.sh"
+      - "scripts/check-supply-chain.sh"
       - ".github/workflows/core.yml"
 
 permissions:
@@ -32,3 +33,29 @@ jobs:
       # rustup installs the toolchain pinned in core/rust-toolchain.toml on first use.
       - name: Check core
         run: scripts/check-core.sh
+
+  supply-chain:
+    name: cargo-deny, cargo-vet
+    runs-on: ubuntu-latest
+    env:
+      CARGO_DENY_VERSION: 0.22.3
+      CARGO_VET_VERSION: 0.10.5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Cache review tools
+        id: tools
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo-tools
+          key: tools-${{ runner.os }}-deny-${{ env.CARGO_DENY_VERSION }}-vet-${{ env.CARGO_VET_VERSION }}
+      - name: Install review tools
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          cargo install --locked --root ~/.cargo-tools cargo-deny --version "$CARGO_DENY_VERSION"
+          cargo install --locked --root ~/.cargo-tools cargo-vet --version "$CARGO_VET_VERSION"
+      - name: Check dependencies
+        run: |
+          export PATH="$HOME/.cargo-tools/bin:$PATH"
+          scripts/check-supply-chain.sh

@@ -1,0 +1,54 @@
+
+# cargo-vet config file
+
+[cargo-vet]
+version = "0.10"
+
+[imports.bytecode-alliance]
+url = "https://raw.githubusercontent.com/bytecodealliance/wasmtime/main/supply-chain/audits.toml"
+
+[imports.google]
+url = "https://raw.githubusercontent.com/google/supply-chain/main/audits.toml"
+
+[imports.mozilla]
+url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
+
+[[exemptions.itoa]]
+version = "1.0.19"
+criteria = "safe-to-run"
+
+[[exemptions.memchr]]
+version = "2.8.4"
+criteria = "safe-to-run"
+
+[[exemptions.proc-macro2]]
+version = "1.0.107"
+criteria = "safe-to-run"
+
+[[exemptions.serde]]
+version = "1.0.230"
+criteria = "safe-to-run"
+
+[[exemptions.serde_core]]
+version = "1.0.230"
+criteria = "safe-to-run"
+
+[[exemptions.serde_derive]]
+version = "1.0.230"
+criteria = "safe-to-run"
+
+[[exemptions.serde_json]]
+version = "1.0.157"
+criteria = "safe-to-run"
+
+[[exemptions.syn]]
+version = "3.0.10"
+criteria = "safe-to-run"
+
+[[exemptions.unicode-ident]]
+version = "1.0.27"
+criteria = "safe-to-run"
+
+[[exemptions.zmij]]
+version = "1.0.23"
+criteria = "safe-to-run"
