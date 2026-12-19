@@ -71,3 +71,20 @@ Decyzje otwarte ze specyfikacji (O-01…O-13) są zapisywane tutaj po ich zamkni
     dtolnay, epage, BurntSushi, sunfishcode, Manishearth, Darksonn, kennykerr, rust-lang-owner).
     Pozostałe nowe zależności mają wyjątki (`exemptions`) do audytu przed zamknięciem P9.
   - `syn` w wersji 2 obok 3 jest dopuszczony, bo wciąga go tylko `uniffi-bindgen` (przez `goblin`).
+
+## DEV-06: stos usług testowych
+
+- **Status:** przyjęta (P0); zamyka punkt planu „wybrać stos usług”.
+- **Decyzja:**
+  - Usługi testowe są w Rust (axum, tokio, rustls), w osobnym workspace `services/`. Mogą później
+    korzystać z typów rdzenia (np. formatów SD-JWT, `HybridSignature`) przez zależności ścieżkowe,
+    a ich zależności nie wpływają na `Cargo.lock` ani audyty rdzenia.
+  - TLS kończy się w procesie usługi: rustls z dostawcą aws-lc-rs, wyłącznie TLS 1.3 (A-16,
+    TA-46). Domyślne grupy wymiany kluczy tego dostawcy obejmują hybrydową X25519MLKEM768;
+    jej faktyczne uzgadnianie z `URLSession` sprawdza TA-52.
+  - Certyfikaty wystawia lokalny testowy CA (`services/scripts/gen-certs.sh`), nigdy
+    commitowany. Aplikacja przypina certyfikaty usług testowych (§2.3).
+  - Jeden obraz Dockera zawiera cztery usługi; `docker-compose.yml` wybiera binarkę.
+    Argument `BASE_REGISTRY` pozwala budować przez mirror rejestru.
+  - Usługi sprawdza `cargo-deny` z tą samą polityką licencji i źródeł co rdzeń; duplikaty
+    wersji są tylko ostrzeżeniem. `cargo vet` nie obejmuje usług, bo nie trafiają do aplikacji.

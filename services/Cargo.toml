@@ -1,0 +1,35 @@
+# Test services (spec §2.5). Separate from the core workspace: they never ship in the app and
+# their dependencies must not affect the core's lock file or audits.
+[workspace]
+resolver = "3"
+members = [
+  "common",
+  "demo-issuer",
+  "demo-verifier",
+  "demo-rp",
+  "alarm-relay",
+]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[workspace.dependencies]
+ups-service-common = { path = "common" }
+axum = { version = "0.8", default-features = false, features = ["http1", "http2", "json", "tokio"] }
+axum-server = { version = "0.9", features = ["tls-rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
+tower = { version = "0.5", features = ["util"] }
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+unwrap_used = "warn"

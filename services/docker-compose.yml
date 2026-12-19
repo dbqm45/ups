@@ -1,0 +1,48 @@
+# Test environment (spec §2.5). Before the first start: scripts/gen-certs.sh
+# Start: docker compose up --build -d     Check: scripts/smoke-test.sh
+x-service: &service
+  image: ups-services:local
+  read_only: true
+  volumes:
+    - ./certs:/certs:ro
+  restart: unless-stopped
+
+services:
+  demo-issuer:
+    <<: *service
+    build:
+      context: .
+      args:
+        BASE_REGISTRY: ${BASE_REGISTRY:-docker.io/library}
+    command: ["demo-issuer"]
+    environment:
+      UPS_TLS_CERT: /certs/demo-issuer.crt
+      UPS_TLS_KEY: /certs/demo-issuer.key
+    ports: ["8443:8443"]
+
+  demo-verifier:
+    <<: *service
+    command: ["demo-verifier"]
+    environment:
+      UPS_TLS_CERT: /certs/demo-verifier.crt
+      UPS_TLS_KEY: /certs/demo-verifier.key
+    ports: ["8444:8443"]
+    depends_on: [demo-issuer]
+
+  demo-rp:
+    <<: *service
+    command: ["demo-rp"]
+    environment:
+      UPS_TLS_CERT: /certs/demo-rp.crt
+      UPS_TLS_KEY: /certs/demo-rp.key
+    ports: ["8445:8443"]
+    depends_on: [demo-issuer]
+
+  alarm-relay:
+    <<: *service
+    command: ["alarm-relay"]
+    environment:
+      UPS_TLS_CERT: /certs/alarm-relay.crt
+      UPS_TLS_KEY: /certs/alarm-relay.key
+    ports: ["8446:8443"]
+    depends_on: [demo-issuer]
