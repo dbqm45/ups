@@ -13,6 +13,7 @@ on:
       - "scripts/check-ffi.sh"
       - "scripts/build-android.sh"
       - "scripts/check-reproducible.sh"
+      - "scripts/coverage.sh"
       - ".github/workflows/core.yml"
 
 permissions:
@@ -101,6 +102,41 @@ jobs:
       # Both builds start from empty target directories, so nothing is shared between them.
       - name: Build twice and compare
         run: scripts/check-reproducible.sh
+
+  coverage:
+    name: Branch coverage (ups-crypto, ups-policy, ups-dbar)
+    runs-on: ubuntu-latest
+    env:
+      CARGO_LLVM_COV_VERSION: 0.9.4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Cache cargo registry, target and cargo-llvm-cov
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cargo-tools
+            core/target
+          key: coverage-${{ runner.os }}-${{ hashFiles('core/Cargo.lock', 'scripts/coverage.sh') }}-llvm-cov-${{ env.CARGO_LLVM_COV_VERSION }}
+      - name: Install cargo-llvm-cov
+        run: |
+          [ -x ~/.cargo-tools/bin/cargo-llvm-cov ] || cargo install --locked --root ~/.cargo-tools cargo-llvm-cov --version "$CARGO_LLVM_COV_VERSION"
+      - name: Measure branch coverage
+        run: |
+          set -o pipefail
+          export PATH="$HOME/.cargo-tools/bin:$PATH"
+          scripts/coverage.sh | tee coverage.txt
+          { echo '```'; cat coverage.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload lcov report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-lcov
+          path: core/target/coverage/lcov.info
+          if-no-files-found: ignore
 
   supply-chain:
     name: cargo-deny, cargo-vet

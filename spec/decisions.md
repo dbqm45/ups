@@ -103,3 +103,15 @@ Decyzje otwarte ze specyfikacji (O-01…O-13) są zapisywane tutaj po ich zamkni
   - Szkielet obsługuje tylko `authenticatorGetInfo` z profilami `reference`, `no-pin`,
     `no-hmac-secret`. Łańcuchowanie APDU, GET RESPONSE i NFCCTAP_GETRESPONSE dochodzą w P4,
     gdy pojawią się odpowiedzi dłuższe niż jedna ramka.
+
+## DEV-08: pokrycie gałęzi na przypiętym nightly
+
+- **Status:** przyjęta (P0); dotyczy celu 90% z §11.5.
+- **Decyzja:**
+  - Pokrycie gałęzi (`-C instrument-coverage` z gałęziami) jest w rustc niestabilne, więc tylko
+    job pokrycia używa przypiętego nightly (`scripts/coverage.sh`, zmienna `COVERAGE_TOOLCHAIN`)
+    i `cargo-llvm-cov`. Kompilacja, testy, clippy i artefakty nadal używają stabilnego 1.97.0.
+  - Próg 90% gałęzi obowiązuje łącznie dla `ups-crypto`, `ups-policy` i `ups-dbar` od teraz;
+    gdy w tych crate'ach nie ma jeszcze gałęzi, sprawdzenie przechodzi. Raport lcov jest
+    artefaktem joba.
+  - Datę nightly podnosimy świadomie, osobnym PR.
