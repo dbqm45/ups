@@ -29,6 +29,7 @@ scripts/check-supply-chain.sh  # cargo-deny and cargo-vet (needs both installed)
 scripts/check-ffi.sh           # generate bindings and call the facade through the C ABI
 scripts/build-android.sh       # build ups-ffi for Android with cargo-ndk (needs an Android NDK)
 scripts/check-reproducible.sh  # build ups-ffi twice from different paths and compare the libraries
+scripts/coverage.sh            # branch coverage of ups-crypto, ups-policy, ups-dbar (min 90%)
 scripts/check-services.sh      # fmt, clippy, tests of the test services (see services/README.md)
 scripts/check-token-sim.sh     # fmt, clippy, tests, cargo-deny of the CTAP simulator (token-sim/)
 ```

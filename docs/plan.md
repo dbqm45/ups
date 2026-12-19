@@ -79,7 +79,7 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 - [x] Włączyć w ustawieniach repozytorium „Allow GitHub Actions to create and approve pull requests” (wymagane przez release-please)
 - [x] Workflow CI: kompilacja rdzenia na target Androida (`aarch64-linux-android`) przez `cargo-ndk`
 - [ ] Workflow CI: kompilacja rdzenia na targety iOS (`aarch64-apple-ios`, `aarch64-apple-ios-sim`) na runnerze macOS **[mac]**
-- [ ] Workflow CI: raport pokrycia gałęzi dla `ups-crypto`, `ups-policy`, `ups-dbar` (cel 90% z §11.5)
+- [x] Workflow CI: raport pokrycia gałęzi dla `ups-crypto`, `ups-policy`, `ups-dbar` (cel 90% z §11.5)
 
 ### UniFFI
 
