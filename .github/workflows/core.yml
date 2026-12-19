@@ -9,6 +9,8 @@ on:
       - "rustfmt.toml"
       - "scripts/check-core.sh"
       - "scripts/check-supply-chain.sh"
+      - "scripts/gen-bindings.sh"
+      - "scripts/check-ffi.sh"
       - ".github/workflows/core.yml"
 
 permissions:
@@ -33,6 +35,24 @@ jobs:
       # rustup installs the toolchain pinned in core/rust-toolchain.toml on first use.
       - name: Check core
         run: scripts/check-core.sh
+
+  ffi:
+    name: UniFFI bindings (Swift, Kotlin, Python smoke test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Cache cargo registry and target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            core/target
+          key: ffi-${{ runner.os }}-${{ hashFiles('core/Cargo.lock', 'core/rust-toolchain.toml') }}
+      - name: Generate bindings and call the facade through the C ABI
+        run: scripts/check-ffi.sh
 
   supply-chain:
     name: cargo-deny, cargo-vet

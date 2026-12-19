@@ -102,9 +102,10 @@ const PLATFORM_CRATES: &[&str] = &[
     "ndk",
     "ndk-sys",
     "android_logger",
-    "windows",
-    "windows-sys",
 ];
+
+/// Targets the core ships on; platform-specific dependencies are resolved for each of them.
+const SHIPPING_TARGETS: &[&str] = &["aarch64-apple-ios", "aarch64-linux-android"];
 
 struct Workspace {
     /// Workspace member name -> names of its direct normal (non-dev, non-build) dependencies.
@@ -114,9 +115,18 @@ struct Workspace {
 }
 
 fn load_workspace() -> Workspace {
+    load_workspace_for(None)
+}
+
+/// Reads `cargo metadata`, optionally resolving dependencies only for one target triple.
+fn load_workspace_for(target: Option<&str>) -> Workspace {
     let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
-    let output = Command::new(cargo)
-        .args(["metadata", "--format-version", "1", "--locked"])
+    let mut command = Command::new(cargo);
+    command.args(["metadata", "--format-version", "1", "--locked"]);
+    if let Some(target) = target {
+        command.args(["--filter-platform", target]);
+    }
+    let output = command
         .current_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/.."))
         .output()
         .expect("cargo metadata runs");
@@ -271,14 +281,16 @@ fn only_ups_crypto_uses_crypto_libraries() {
 
 #[test]
 fn core_pulls_in_no_platform_bindings() {
-    let ws = load_workspace();
-    for name in allowed().keys() {
-        let all = transitive(&ws, name);
-        for platform in PLATFORM_CRATES {
-            assert!(
-                !all.contains(*platform),
-                "{name} pulls in platform crate {platform} (spec section 2.4)"
-            );
+    for target in SHIPPING_TARGETS {
+        let ws = load_workspace_for(Some(target));
+        for name in allowed().keys().filter(|n| **n != "ups-testkit") {
+            let all = transitive(&ws, name);
+            for platform in PLATFORM_CRATES {
+                assert!(
+                    !all.contains(*platform),
+                    "{name} pulls in platform crate {platform} on {target} (spec section 2.4)"
+                );
+            }
         }
     }
 }

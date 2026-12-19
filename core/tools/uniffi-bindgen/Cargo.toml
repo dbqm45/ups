@@ -1,0 +1,13 @@
+[package]
+name = "uniffi-bindgen"
+description = "Build tool: generates Swift, Kotlin and Python bindings for ups-ffi. Never shipped."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+uniffi = { workspace = true, features = ["cli", "cargo-metadata"] }

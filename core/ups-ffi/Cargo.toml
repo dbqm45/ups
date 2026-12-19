@@ -9,7 +9,14 @@ publish.workspace = true
 [lints]
 workspace = true
 
+[lib]
+# lib: Rust tests; staticlib: the iOS XCFramework; cdylib: Android and binding generation.
+crate-type = ["lib", "staticlib", "cdylib"]
+name = "ups_ffi"
+
 [dependencies]
+uniffi = { workspace = true, features = ["macro-scaffolding"] }
+ups-ports.workspace = true
 ups-crypto.workspace = true
 ups-keys.workspace = true
 ups-vault.workspace = true
@@ -19,3 +26,6 @@ ups-dbar.workspace = true
 ups-credentials.workspace = true
 ups-access.workspace = true
 ups-recovery.workspace = true
+
+[build-dependencies]
+uniffi = { workspace = true, features = ["build"] }

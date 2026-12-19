@@ -83,9 +83,11 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 
 ### UniFFI
 
-- [ ] Dodać UniFFI do `ups-ffi` z plikiem UDL i jedną funkcją `api_version() -> u32` zwracającą `1` (§7)
-- [ ] Wygenerować powiązania Swift skryptem `scripts/gen-swift-bindings.sh`
-- [ ] Wygenerować powiązania Kotlin (szkielet Androida, §1.2)
+- [x] Dodać UniFFI do `ups-ffi` z plikiem UDL i jedną funkcją `api_version() -> u32` zwracającą `1` (§7)
+- [x] Wygenerować powiązania Swift skryptem `scripts/gen-bindings.sh`
+- [x] Wygenerować powiązania Kotlin (szkielet Androida, §1.2)
+- [x] Test dymny w CI: wywołanie `api_version()` przez wygenerowane powiązania Python i C ABI biblioteki (`scripts/check-ffi.sh`)
+- [ ] Sprawdzić, czy traity portów da się wystawić jako interfejsy zwrotne UniFFI (DEV-02)
 - [ ] Zbudować `UpsCore.xcframework` skryptem `scripts/build-xcframework.sh` **[mac]**
 - [ ] Wariant rdzenia z ograniczonymi funkcjami (feature flags) dla rozszerzenia passkeys (§2.4 pkt 6)
 

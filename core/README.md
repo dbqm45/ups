@@ -24,4 +24,8 @@ Every crate except `ups-crypto` may also depend on `ups-ports`. Barrier ports li
 
 ```bash
 cargo test --workspace --locked
+../scripts/gen-bindings.sh   # Swift and Kotlin bindings into target/bindings/
+../scripts/check-ffi.sh      # calls the facade through the C ABI from Python
 ```
+
+`tools/uniffi-bindgen` is the binding generator, pinned to the UniFFI version of `ups-ffi`.

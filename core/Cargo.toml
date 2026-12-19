@@ -14,6 +14,7 @@ members = [
   "ups-ffi",
   "ups-testkit",
   "arch-tests",
+  "tools/uniffi-bindgen",
 ]
 
 [workspace.package]
@@ -25,6 +26,7 @@ rust-version = "1.97"
 publish = false
 
 [workspace.dependencies]
+uniffi = { version = "=0.33.0", default-features = false }
 ups-ports = { path = "ups-ports" }
 ups-testkit = { path = "ups-testkit" }
 # Pinned to the newest version covered by imported safe-to-deploy audits (cargo vet).

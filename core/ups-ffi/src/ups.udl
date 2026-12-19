@@ -1,0 +1,6 @@
+// Source definition of the platform API (spec §7: api_version = 1).
+// Swift and Kotlin bindings are generated from the compiled library by scripts/gen-bindings.sh.
+namespace ups {
+  // Version of the facade contract. Platforms refuse to run against an unknown version.
+  u32 api_version();
+};
