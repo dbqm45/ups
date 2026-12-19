@@ -93,7 +93,7 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
 name = "ups-access"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "ups-keys",
  "ups-policy",
@@ -102,21 +102,21 @@ dependencies = [
 
 [[package]]
 name = "ups-arch-tests"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "ups-audit"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "ups-crypto",
 ]
 
 [[package]]
 name = "ups-credentials"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "ups-crypto",
  "ups-keys",
@@ -126,11 +126,11 @@ dependencies = [
 
 [[package]]
 name = "ups-crypto"
-version = "0.1.0"
+version = "0.0.0"
 
 [[package]]
 name = "ups-dbar"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "ups-audit",
  "ups-keys",
@@ -138,7 +138,7 @@ dependencies = [
 
 [[package]]
 name = "ups-ffi"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "ups-access",
  "ups-audit",
@@ -153,7 +153,7 @@ dependencies = [
 
 [[package]]
 name = "ups-keys"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "ups-audit",
  "ups-crypto",
@@ -161,14 +161,14 @@ dependencies = [
 
 [[package]]
 name = "ups-policy"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "ups-dbar",
 ]
 
 [[package]]
 name = "ups-recovery"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "ups-crypto",
  "ups-keys",
@@ -177,7 +177,7 @@ dependencies = [
 
 [[package]]
 name = "ups-vault"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "ups-crypto",
  "ups-keys",

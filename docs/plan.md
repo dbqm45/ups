@@ -74,9 +74,9 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 ### CI
 
 - [x] Workflow CI: `fmt`, `clippy`, `test` dla `core/` na Linuksie
-- [x] Automatyczne wersjonowanie (release-please): PR wydania z podbiciem wersji (`version.txt`, `core/Cargo.toml`) i `CHANGELOG.md`; scalenie tworzy tag `vX.Y.Z` i release
-- [x] Workflow CI: sprawdzanie Conventional Commits w każdym PR (`scripts/check-commits.sh`)
-- [ ] Włączyć w ustawieniach repozytorium „Allow GitHub Actions to create and approve pull requests” (wymagane przez release-please)
+- [x] Automatyczne wersjonowanie (release-please): PR wydania z podbiciem wersji (`version.txt`) i `CHANGELOG.md`; scalenie tworzy tag `vX.Y.Z` i release
+- [x] Workflow CI: sprawdzanie Conventional Commits w każdym PR (`scripts/check-commits.sh`) i w tytule PR (scalanie przez squash)
+- [x] Włączyć w ustawieniach repozytorium „Allow GitHub Actions to create and approve pull requests” (wymagane przez release-please)
 - [ ] Workflow CI: kompilacja rdzenia na target Androida (`aarch64-linux-android`) przez `cargo-ndk`
 - [ ] Workflow CI: kompilacja rdzenia na targety iOS (`aarch64-apple-ios`, `aarch64-apple-ios-sim`) na runnerze macOS **[mac]**
 - [ ] Workflow CI: raport pokrycia gałęzi dla `ups-crypto`, `ups-policy`, `ups-dbar` (cel 90% z §11.5)
