@@ -58,7 +58,7 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 
 - [x] Utworzyć workspace `core/Cargo.toml` z przypiętą wersją toolchaina (`rust-toolchain.toml`)
 - [x] Dodać puste crate’y `ups-crypto`, `ups-keys`, `ups-vault`, `ups-audit`, `ups-policy`, `ups-dbar`, `ups-credentials`, `ups-access`, `ups-recovery`, `ups-ffi` z zależnościami zgodnymi z tabelą §2.2
-- [ ] Dodać test architektury: żaden crate rdzenia nie zależy od crate’ów spoza dozwolonej listy (§2.4 pkt 1)
+- [x] Dodać test architektury: żaden crate rdzenia nie zależy od crate’ów spoza dozwolonej listy (§2.4 pkt 1)
 - [ ] Ustawić `#![forbid(unsafe_code)]` we wszystkich crate’ach poza `ups-ffi` i `ups-crypto`
 - [ ] Skonfigurować `clippy` z `-D warnings` dla całego workspace’u
 

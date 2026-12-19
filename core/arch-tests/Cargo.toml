@@ -1,0 +1,10 @@
+[package]
+name = "ups-arch-tests"
+description = "Architecture rules of the core (spec section 2.4) checked as tests."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+serde_json = "1"
