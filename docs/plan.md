@@ -65,7 +65,7 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 
 ### Łańcuch dostaw (§2.4 pkt 8)
 
-- [ ] Przypiąć akcje GitHub do pełnych SHA commitów (teraz tagi `@v4`)
+- [x] Przypiąć akcje GitHub do pełnych SHA commitów (Dependabot proponuje aktualizacje)
 - [x] Workflow CI: `cargo-deny` i `cargo-vet`
 - [x] Dodać `cargo-deny` (licencje, znane podatności, zakaz duplikatów) z konfiguracją `deny.toml`
 - [x] Dodać `cargo-vet` z początkowym zestawem audytów (importy: Mozilla, Google, Bytecode Alliance)
