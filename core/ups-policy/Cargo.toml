@@ -1,0 +1,10 @@
+[package]
+name = "ups-policy"
+description = "Operation classes (D, H, K), required factors and allow / deny / step-up decisions."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ups-dbar.workspace = true

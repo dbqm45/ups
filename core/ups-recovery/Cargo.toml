@@ -1,0 +1,12 @@
+[package]
+name = "ups-recovery"
+description = "2-of-3 Shamir recovery, recovery kit and backup package."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ups-crypto.workspace = true
+ups-keys.workspace = true
+ups-vault.workspace = true

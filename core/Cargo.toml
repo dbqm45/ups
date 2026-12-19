@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+members = [
+  "ups-crypto",
+  "ups-audit",
+  "ups-keys",
+  "ups-vault",
+  "ups-dbar",
+  "ups-policy",
+  "ups-credentials",
+  "ups-access",
+  "ups-recovery",
+  "ups-ffi",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[workspace.dependencies]
+ups-crypto = { path = "ups-crypto" }
+ups-audit = { path = "ups-audit" }
+ups-keys = { path = "ups-keys" }
+ups-vault = { path = "ups-vault" }
+ups-dbar = { path = "ups-dbar" }
+ups-policy = { path = "ups-policy" }
+ups-credentials = { path = "ups-credentials" }
+ups-access = { path = "ups-access" }
+ups-recovery = { path = "ups-recovery" }
+ups-ffi = { path = "ups-ffi" }

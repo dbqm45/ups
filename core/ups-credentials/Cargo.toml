@@ -1,0 +1,13 @@
+[package]
+name = "ups-credentials"
+description = "SD-JWT VC, OpenID4VCI and OpenID4VP clients, status list checks."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ups-crypto.workspace = true
+ups-keys.workspace = true
+ups-vault.workspace = true
+ups-policy.workspace = true

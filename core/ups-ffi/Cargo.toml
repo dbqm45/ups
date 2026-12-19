@@ -1,0 +1,18 @@
+[package]
+name = "ups-ffi"
+description = "UniFFI facade: the only API visible to platforms."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ups-crypto.workspace = true
+ups-keys.workspace = true
+ups-vault.workspace = true
+ups-audit.workspace = true
+ups-policy.workspace = true
+ups-dbar.workspace = true
+ups-credentials.workspace = true
+ups-access.workspace = true
+ups-recovery.workspace = true

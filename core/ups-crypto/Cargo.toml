@@ -1,0 +1,9 @@
+[package]
+name = "ups-crypto"
+description = "Crypto profile UPS-MVP-1: the only crate allowed to call the crypto library."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]

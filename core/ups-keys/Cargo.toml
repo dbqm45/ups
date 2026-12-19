@@ -1,0 +1,11 @@
+[package]
+name = "ups-keys"
+description = "Key model, key registry and the KeyProviderA / KeyProviderB ports."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ups-crypto.workspace = true
+ups-audit.workspace = true

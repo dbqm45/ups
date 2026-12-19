@@ -1,0 +1,11 @@
+[package]
+name = "ups-dbar"
+description = "DBAR: signals, per-barrier alarm state machine and resulting actions."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ups-keys.workspace = true
+ups-audit.workspace = true
