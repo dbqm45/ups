@@ -15,6 +15,7 @@ members = [
   "ups-testkit",
   "arch-tests",
   "tools/uniffi-bindgen",
+  "tools/ffi-probe",
 ]
 
 [workspace.package]

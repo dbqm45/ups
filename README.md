@@ -27,6 +27,7 @@ later Android app.
 scripts/check-core.sh          # fmt, clippy -D warnings, tests of the Rust core
 scripts/check-supply-chain.sh  # cargo-deny and cargo-vet (needs both installed)
 scripts/check-ffi.sh           # generate bindings and call the facade through the C ABI
+scripts/check-ffi-probe.sh     # DEV-09 prototype: core ports implemented in Python/Swift via UniFFI
 scripts/build-android.sh       # build ups-ffi for Android with cargo-ndk (needs an Android NDK)
 scripts/check-reproducible.sh  # build ups-ffi twice from different paths and compare the libraries
 scripts/coverage.sh            # branch coverage of ups-crypto, ups-policy, ups-dbar (min 90%)

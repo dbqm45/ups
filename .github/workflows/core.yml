@@ -11,6 +11,7 @@ on:
       - "scripts/check-supply-chain.sh"
       - "scripts/gen-bindings.sh"
       - "scripts/check-ffi.sh"
+      - "scripts/check-ffi-probe.sh"
       - "scripts/build-android.sh"
       - "scripts/check-reproducible.sh"
       - "scripts/coverage.sh"
@@ -56,6 +57,11 @@ jobs:
           key: ffi-${{ runner.os }}-${{ hashFiles('core/Cargo.lock', 'core/rust-toolchain.toml') }}
       - name: Generate bindings and call the facade through the C ABI
         run: scripts/check-ffi.sh
+      # DEV-02 prototype: core ports implemented in Python and Swift through foreign traits.
+      - name: Foreign-trait probe (Python and Swift)
+        run: |
+          swiftc --version || true
+          scripts/check-ffi-probe.sh
 
   android:
     name: Android build (cargo-ndk, arm64-v8a, x86_64)

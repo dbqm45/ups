@@ -37,7 +37,7 @@ Decyzje otwarte ze specyfikacji (O-01…O-13) są zapisywane tutaj po ich zamkni
     nie może odczytać PIN-u ani kontekstu uwierzytelnienia (§7.3, §2.4 pkt 2).
 - **Do sprawdzenia w P0 (UniFFI):** czy UniFFI generuje z tych traitów interfejsy zwrotne
   (callback interfaces) implementowalne w Swifcie; jeśli nie, fasada `ups-ffi` dostarczy
-  adaptery między traitami rdzenia a interfejsami UniFFI.
+  adaptery między traitami rdzenia a interfejsami UniFFI. **Wynik:** DEV-09.
 
 ## DEV-03: `zeroize` jako jedyna zależność `SecretBytes`
 
@@ -115,3 +115,33 @@ Decyzje otwarte ze specyfikacji (O-01…O-13) są zapisywane tutaj po ich zamkni
     gdy w tych crate'ach nie ma jeszcze gałęzi, sprawdzenie przechodzi. Raport lcov jest
     artefaktem joba.
   - Datę nightly podnosimy świadomie, osobnym PR.
+
+## DEV-09: porty platformy przez obce traity UniFFI
+
+- **Status:** przyjęta (P0); zamyka pytanie z DEV-02.
+- **Sprawdzenie:** prototyp `core/tools/ffi-probe` (nigdy nie trafia do aplikacji) deklaruje w
+  UDL obce traity (`[Trait, WithForeign]`) dla portu synchronicznego (`BlobStore`),
+  asynchronicznego (`HttpPort`) i sesji tokena (kształt `open_session`). Implementacje w Pythonie
+  i w Swifcie 6 (CI na Linuksie, `scripts/check-ffi-probe.sh`) są wołane przez adaptery
+  rdzenia. Działają: wartości zwrotne, błędy w obu kierunkach, wywołania współbieżne, a
+  zwolnienie sesji przez rdzeń uruchamia `deinit` obiektu Swift.
+- **Wnioski:**
+  - Traitów rdzenia nie da się wystawić bezpośrednio: są generyczne (`impl Future`, typy
+    skojarzone) i używają typów rdzenia bez konwerterów FFI. Fasada `ups-ffi` definiuje więc
+    obce traity w UDL z typami FFI, a w Rust adaptery `Foreign*`, które implementują traity
+    rdzenia. Rdzeń pozostaje generyczny i nie zna UniFFI.
+  - Obiekty `Future` zwracane przez obce metody asynchroniczne są `Send`, więc
+    adaptery spełniają wymaganie DEV-02. Swift dostaje protokoły `async throws` i `Sendable`.
+  - Trait w Rust deklaruje się ręcznie z `#[uniffi::trait_interface]`, a trait z metodami
+    asynchronicznymi także z `#[async_trait::async_trait]` (bezpośrednia zależność `async-trait`,
+    już obecna w drzewie przez UniFFI).
+  - Błąd rzucany przez platformę musi być wyliczeniem z polami (`[Error] interface`) i
+    implementować `From<UnexpectedUniFFICallbackError>`; nieoczekiwany wyjątek adaptera staje się
+    błędem `INTERNAL`.
+  - **Ograniczenie UniFFI 0.33:** obca metoda asynchroniczna nie może zwrócić obcego obiektu
+    (zarówno z UDL, jak i z makr proceduralnych kompilacja kończy się błędem „not general
+    enough”). Dlatego `KeyProviderB.open_session` na granicy FFI jest synchroniczne i zwraca
+    obiekt sesji (wyświetla arkusz NFC), a czekanie na token to asynchroniczne `connect()` sesji.
+    Adapter w Rust łączy oba kroki, więc trait rdzenia z DEV-02 się nie zmienia.
+  - Kod generowany do korzenia crate'u pisze pełne ścieżki, więc korzeń fasady potrzebuje
+    `#![allow(unused_qualifications)]` (atrybut na wywołaniu makra nie działa, jak w DEV-04).
