@@ -907,6 +907,8 @@ name = "ups-crypto"
 version = "0.0.0"
 dependencies = [
  "aws-lc-rs",
+ "aws-lc-sys",
+ "serde_json",
  "zeroize",
 ]
 

@@ -2,6 +2,7 @@
 
 #![deny(unsafe_code)]
 
+mod aws_lc_ext;
 mod secret;
 
 pub use secret::SecretBytes;

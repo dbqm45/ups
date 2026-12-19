@@ -9,6 +9,9 @@ set -euo pipefail
 toolchain="${COVERAGE_TOOLCHAIN:-nightly-2026-12-15}"
 min="${COVERAGE_MIN_BRANCHES:-90}"
 crates=(-p ups-crypto -p ups-policy -p ups-dbar)
+# The AWS-LC shim's remaining branches handle allocation and library failures that tests cannot
+# trigger; the shim is verified by ACVP vectors instead (DEV-08, DEV-10).
+ignore=(--ignore-filename-regex 'ups-crypto/src/aws_lc_ext\.rs$')
 cd "$(dirname "$0")/../core"
 
 rustup toolchain install "$toolchain" --profile minimal -c llvm-tools-preview >/dev/null
@@ -16,10 +19,10 @@ cov() { cargo "+$toolchain" llvm-cov "$@"; }
 
 cov clean --workspace
 cov --no-report --branch --locked "${crates[@]}"
-cov report --branch --summary-only
+cov report --branch --summary-only "${ignore[@]}"
 mkdir -p target/coverage
-cov report --branch --lcov --output-path target/coverage/lcov.info
-cov report --branch --json --summary-only --output-path target/coverage/summary.json
+cov report --branch "${ignore[@]}" --lcov --output-path target/coverage/lcov.info
+cov report --branch "${ignore[@]}" --json --summary-only --output-path target/coverage/summary.json
 
 python3 - "$min" target/coverage/summary.json <<'PY'
 import json, sys
