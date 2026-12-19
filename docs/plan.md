@@ -135,7 +135,8 @@ Zamyka: TA-01, TA-02, TA-08.
 
 ### Fundament
 
-- [ ] Wybrać i przypiąć bibliotekę (D-09: `aws-lc-rs`); sprawdzić dostępność ML-KEM-768, ML-DSA-65, X25519, Ed25519, P-256 i opisać luki w `spec/decisions.md`
+- [x] Wybrać i przypiąć bibliotekę (D-09: `aws-lc-rs`); sprawdzić dostępność ML-KEM-768, ML-DSA-65, X25519, Ed25519, P-256 i opisać luki w `spec/decisions.md` (DEV-10)
+- [ ] Uzupełnić luki DEV-10: ML-KEM-768 z ziarna `(d, z)` i SHAKE256 (wariant do decyzji)
 - [x] Typ `SecretBytes`: zerowanie przy zwolnieniu, brak `Debug`/`Display`/`Serialize` (§4.4 pkt 5) + test kompilacji negatywnej
 - [ ] Port losowości (`Rng`) wstrzykiwany do funkcji, z deterministyczną implementacją do testów (§2.4 pkt 3)
 - [ ] Stała `PROFILE_ID = "UPS-MVP-1"` i odrzucanie nieznanego `profile_id`/`format_version` (§4.4 pkt 2)
