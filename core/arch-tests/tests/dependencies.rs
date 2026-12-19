@@ -1,5 +1,8 @@
 //! Dependency rules from spec sections 2.2, 2.4 and 4.4.
 
+// Test helpers: a malformed `cargo metadata` should abort the test loudly.
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::process::Command;
 

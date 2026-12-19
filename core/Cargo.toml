@@ -31,3 +31,25 @@ ups-credentials = { path = "ups-credentials" }
 ups-access = { path = "ups-access" }
 ups-recovery = { path = "ups-recovery" }
 ups-ffi = { path = "ups-ffi" }
+
+# Lints shared by every crate. CI runs clippy with `-D warnings`, so every warning blocks a merge.
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+# Secrets must never reach logs or the console (spec section 2.4, rule 7).
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+# Leaking a value skips its zeroizing Drop (spec section 4.4, rule 5).
+mem_forget = "warn"
+# Errors are returned as UpsError, never as panics in library code (spec section 7.1).
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+# Every unsafe block in ups-crypto / ups-ffi must state why it is sound.
+undocumented_unsafe_blocks = "warn"
