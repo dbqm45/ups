@@ -50,8 +50,8 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 - [ ] Zastąpić `README.md` opisem projektu, statusem („tylko usługi testowe, przed audytem”, §1) i odnośnikiem do planu
 - [ ] Utworzyć katalogi z §2.1 (`core/`, `ios/`, `android/`, `services/`, `token-sim/`, `spec/`, `tests/`) z plikiem `README.md` opisującym rolę każdego
 - [ ] Dodać specyfikację do `spec/` (decyzja: czy publikować w publicznym repozytorium)
-- [ ] Dodać `.gitignore` (Rust `target/`, Xcode `DerivedData/`, `*.xcuserstate`, Gradle, Node/Python usług)
-- [ ] Dodać `.editorconfig` i `rustfmt.toml`
+- [x] Dodać `.gitignore` (Rust `target/`, Xcode `DerivedData/`, `*.xcuserstate`, Gradle, Node/Python usług)
+- [x] Dodać `.editorconfig` i `rustfmt.toml`
 - [ ] Dodać `CONTRIBUTING.md` z regułami D-12 (angielski w kodzie) i §2.4 (kierunek zależności, brak sekretów w logach)
 
 ### Workspace Rust

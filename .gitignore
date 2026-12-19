@@ -1,0 +1,25 @@
+# Rust
+/core/target/
+**/target/
+
+# Xcode / Swift
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.build/
+*.xcframework
+
+# Android / Gradle
+.gradle/
+local.properties
+**/build/
+
+# Services tooling
+node_modules/
+__pycache__/
+.venv/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
