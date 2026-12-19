@@ -2,6 +2,7 @@ name: commits
 
 on:
   pull_request:
+    types: [opened, edited, synchronize, reopened]
 
 permissions:
   contents: read
@@ -17,3 +18,17 @@ jobs:
           persist-credentials: false
       - name: Check commit messages
         run: scripts/check-commits.sh "origin/${{ github.base_ref }}" "${{ github.event.pull_request.head.sha }}"
+
+  pull-request-title:
+    name: PR title (squash commit message)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|perf|refactor|test|docs|ci|build|chore|revert)(\([a-z0-9._/-]+\))?!?: .+'
+          if ! [[ "$TITLE" =~ $pattern ]]; then
+            echo "::error::PR title must follow Conventional Commits; it becomes the squash commit: $TITLE"
+            exit 1
+          fi

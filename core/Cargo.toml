@@ -15,7 +15,9 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+# Crates are internal and unpublished. The product version lives in /version.txt and is
+# managed by release-please; bumping it here would leave Cargo.lock stale and break --locked.
+version = "0.0.0"
 edition = "2024"
 rust-version = "1.97"
 publish = false
