@@ -28,6 +28,7 @@ scripts/check-core.sh          # fmt, clippy -D warnings, tests of the Rust core
 scripts/check-supply-chain.sh  # cargo-deny and cargo-vet (needs both installed)
 scripts/check-ffi.sh           # generate bindings and call the facade through the C ABI
 scripts/check-services.sh      # fmt, clippy, tests of the test services (see services/README.md)
+scripts/check-token-sim.sh     # fmt, clippy, tests, cargo-deny of the CTAP simulator (token-sim/)
 ```
 
 Contribution rules: [`CONTRIBUTING.md`](CONTRIBUTING.md). Releases are versioned automatically

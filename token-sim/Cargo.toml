@@ -1,0 +1,23 @@
+[package]
+name = "token-sim"
+description = "Software CTAP 2.1 authenticator over a local socket, replacing the FIDO2 token in CI (spec §7.4)."
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+# Own workspace: a test tool, outside the core's lock file and audits.
+[workspace]
+
+[dependencies]
+ciborium = "0.2"
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+dbg_macro = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
