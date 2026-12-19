@@ -23,3 +23,6 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# Test services: local CA and certificates (services/scripts/gen-certs.sh)
+services/certs/

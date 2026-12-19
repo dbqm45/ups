@@ -116,10 +116,10 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 
 ### Usługi testowe (szkielety)
 
-- [ ] Wybrać stos usług (rekomendacja: Rust/axum — wspólne typy z rdzeniem) i zapisać w `spec/decisions.md`
-- [ ] Szkielety `demo-issuer`, `demo-verifier`, `demo-rp`, `alarm-relay` z endpointem `/health`
-- [ ] `docker-compose.yml` uruchamiający wszystkie usługi z TLS 1.3 i lokalnym CA
-- [ ] Workflow CI: kompilacja obrazów i test `/health` każdej usługi
+- [x] Wybrać stos usług (Rust/axum/rustls, osobny workspace — DEV-06) i zapisać w `spec/decisions.md`
+- [x] Szkielety `demo-issuer`, `demo-verifier`, `demo-rp`, `alarm-relay` z endpointem `/health`
+- [x] `docker-compose.yml` uruchamiający wszystkie usługi z TLS 1.3 i lokalnym CA
+- [x] Workflow CI: kompilacja obrazów i test `/health` każdej usługi
 
 ### Prototypy ryzyk (O-03)
 
