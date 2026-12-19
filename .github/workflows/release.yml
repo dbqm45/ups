@@ -1,0 +1,27 @@
+name: release
+
+# On every merge to main, release-please keeps one open "release" pull request up to date:
+# it computes the next semantic version from Conventional Commits since the last tag, bumps
+# version.txt and the core workspace version, and updates CHANGELOG.md. Merging that pull
+# request creates the vX.Y.Z tag and the GitHub release. Nothing is pushed to main directly.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
