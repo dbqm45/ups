@@ -111,8 +111,8 @@ Zamyka: kompilacja rdzenia na iOS i Androida.
 
 ### token-sim (szkielet)
 
-- [ ] Crate `token-sim` nasłuchujący na gnieździe lokalnym z ramkowaniem CTAP
-- [ ] `authenticatorGetInfo` zwracający konfigurowalne wersje, rozszerzenia i opcje
+- [x] Crate `token-sim` nasłuchujący na gnieździe lokalnym z ramkowaniem CTAP
+- [x] `authenticatorGetInfo` zwracający konfigurowalne wersje, rozszerzenia i opcje
 
 ### Usługi testowe (szkielety)
 

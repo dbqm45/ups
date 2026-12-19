@@ -88,3 +88,18 @@ Decyzje otwarte ze specyfikacji (O-01…O-13) są zapisywane tutaj po ich zamkni
     Argument `BASE_REGISTRY` pozwala budować przez mirror rejestru.
   - Usługi sprawdza `cargo-deny` z tą samą polityką licencji i źródeł co rdzeń; duplikaty
     wersji są tylko ostrzeżeniem. `cargo vet` nie obejmuje usług, bo nie trafiają do aplikacji.
+
+## DEV-07: transport token-sim
+
+- **Status:** przyjęta (P0); doprecyzowuje §7.4.
+- **Decyzja:**
+  - `token-sim` jest osobnym workspace (jak `services/`), więc jego zależności nie trafiają do
+    `Cargo.lock` ani audytów rdzenia; sprawdza go `cargo-deny` z polityką rdzenia.
+  - Symulator mówi tym samym protokołem co token NFC: APDU ISO 7816-4 (SELECT AID FIDO
+    `A0000006472F0001` → `FIDO_2_0`, NFCCTAP_MSG `80 10`) z CTAP 2.1 w CBOR. Dzięki temu
+    ramkowanie CTAP w APDU w rdzeniu (P4) jest testowane bez zmian względem prawdziwego tokena.
+  - APDU przesyłane są przez TCP w ramkach z 4-bajtową długością (big-endian), limit 65544 B.
+    Jedno połączenie odpowiada jednej sesji NFC; wybór apletu nie przeżywa rozłączenia.
+  - Szkielet obsługuje tylko `authenticatorGetInfo` z profilami `reference`, `no-pin`,
+    `no-hmac-secret`. Łańcuchowanie APDU, GET RESPONSE i NFCCTAP_GETRESPONSE dochodzą w P4,
+    gdy pojawią się odpowiedzi dłuższe niż jedna ramka.

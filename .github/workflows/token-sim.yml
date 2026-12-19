@@ -1,0 +1,41 @@
+name: token-sim
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "token-sim/**"
+      - "scripts/check-token-sim.sh"
+      - ".github/workflows/token-sim.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: fmt, clippy, test, cargo-deny
+    runs-on: ubuntu-latest
+    env:
+      CARGO_DENY_VERSION: 0.22.3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Cache cargo registry, target and tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cargo-tools
+            token-sim/target
+          key: token-sim-${{ runner.os }}-${{ hashFiles('token-sim/Cargo.lock', 'token-sim/rust-toolchain.toml') }}-deny-${{ env.CARGO_DENY_VERSION }}
+      - name: Install cargo-deny
+        run: |
+          [ -x ~/.cargo-tools/bin/cargo-deny ] || cargo install --locked --root ~/.cargo-tools cargo-deny --version "$CARGO_DENY_VERSION"
+      - name: Check token-sim
+        run: |
+          export PATH="$HOME/.cargo-tools/bin:$PATH"
+          scripts/check-token-sim.sh
+
