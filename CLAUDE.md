@@ -8,5 +8,9 @@
   request to `main`, and lands only by merging that pull request once CI passes.
 - Keep pull requests small: one plan section or a few related plan items per PR.
 - Before pushing Rust changes run `scripts/check-core.sh` (fmt, clippy `-D warnings`, tests).
-- Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:`, `chore:`,
-  `refactor:`, `test:`); release versioning is derived from them.
+- Commit messages follow Conventional Commits (`feat:`, `fix:`, `perf:`, `refactor:`, `test:`,
+  `docs:`, `ci:`, `build:`, `chore:`); CI rejects other messages (`scripts/check-commits.sh`).
+- Releases are automatic: release-please keeps a release PR open on `main` with the next
+  version (from `feat`/`fix`/breaking commits) and `CHANGELOG.md`. Merging it creates the
+  `vX.Y.Z` tag and the GitHub release. Never edit `version.txt`, `.release-please-manifest.json`
+  or the workspace version by hand.
