@@ -11,6 +11,7 @@ on:
       - "scripts/check-supply-chain.sh"
       - "scripts/gen-bindings.sh"
       - "scripts/check-ffi.sh"
+      - "scripts/build-android.sh"
       - ".github/workflows/core.yml"
 
 permissions:
@@ -53,6 +54,34 @@ jobs:
           key: ffi-${{ runner.os }}-${{ hashFiles('core/Cargo.lock', 'core/rust-toolchain.toml') }}
       - name: Generate bindings and call the facade through the C ABI
         run: scripts/check-ffi.sh
+
+  android:
+    name: Android build (cargo-ndk, arm64-v8a, x86_64)
+    runs-on: ubuntu-latest
+    env:
+      CARGO_NDK_VERSION: 4.1.2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Cache cargo registry, target and cargo-ndk
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cargo-tools
+            core/target
+          key: android-${{ runner.os }}-${{ hashFiles('core/Cargo.lock', 'core/rust-toolchain.toml') }}-ndk-${{ env.CARGO_NDK_VERSION }}
+      - name: Install cargo-ndk
+        run: |
+          [ -x ~/.cargo-tools/bin/cargo-ndk ] || cargo install --locked --root ~/.cargo-tools cargo-ndk --version "$CARGO_NDK_VERSION"
+      # The runner image ships an Android NDK; ANDROID_NDK_LATEST_HOME points to it.
+      - name: Build the core for Android
+        run: |
+          export PATH="$HOME/.cargo-tools/bin:$PATH"
+          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          scripts/build-android.sh
 
   supply-chain:
     name: cargo-deny, cargo-vet

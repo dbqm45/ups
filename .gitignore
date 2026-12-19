@@ -26,3 +26,4 @@ __pycache__/
 
 # Test services: local CA and certificates (services/scripts/gen-certs.sh)
 services/certs/
+android/jniLibs/
