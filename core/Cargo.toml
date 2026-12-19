@@ -32,6 +32,8 @@ ups-ports = { path = "ups-ports" }
 ups-testkit = { path = "ups-testkit" }
 # Pinned to the newest version covered by imported safe-to-deploy audits (cargo vet).
 zeroize = { version = "=1.9.1", default-features = false, features = ["alloc"] }
+# Crypto library of the profile (D-09, DEV-10). Only ups-crypto may depend on it.
+aws-lc-rs = { version = "=1.20.0", default-features = false, features = ["aws-lc-sys"] }
 ups-crypto = { path = "ups-crypto" }
 ups-audit = { path = "ups-audit" }
 ups-keys = { path = "ups-keys" }

@@ -11,3 +11,4 @@ workspace = true
 
 [dependencies]
 zeroize.workspace = true
+aws-lc-rs.workspace = true

@@ -145,3 +145,41 @@ Decyzje otwarte ze specyfikacji (O-01…O-13) są zapisywane tutaj po ich zamkni
     Adapter w Rust łączy oba kroki, więc trait rdzenia z DEV-02 się nie zmienia.
   - Kod generowany do korzenia crate'u pisze pełne ścieżki, więc korzeń fasady potrzebuje
     `#![allow(unused_qualifications)]` (atrybut na wywołaniu makra nie działa, jak w DEV-04).
+
+## DEV-10: `aws-lc-rs` jako biblioteka profilu UPS-MVP-1 i jej luki
+
+- **Status:** biblioteka przyjęta (P1, D-09); sposób uzupełnienia luk **otwarty**, do decyzji
+  właściciela projektu i kryptografa (§4.5).
+- **Decyzja:** `ups-crypto` zależy od `aws-lc-rs =1.20.0` (backend `aws-lc-sys 0.48.0`, bez
+  wariantu FIPS, bez funkcji `unstable`). Tylko `ups-crypto` może z niej korzystać (test
+  architektury). Wersja jest przypięta dokładnie; podniesienie to osobny PR z ponownym
+  sprawdzeniem wektorów. `aws-lc-rs` i `aws-lc-sys` są w `cargo vet` wyjątkami do audytu przed
+  zamknięciem P9 (jak w DEV-05).
+- **Dostępne w bezpiecznym API** (`core/ups-crypto/tests/library_availability.rs`):
+  SHA-256, SHA3-256, HKDF-SHA-256, AES-256-GCM, Ed25519 (także z ziarna), ECDSA P-256/SHA-256,
+  X25519 (także z bajtów klucza prywatnego), ML-KEM-768 (klucze losowe, import surowych kluczy,
+  enkapsulacja, dekapsulacja), ML-DSA-65 (także z 32-bajtowego ziarna, kontekst FIPS 204).
+  Rozmiary kluczy, szyfrogramów i podpisów zgadzają się z FIPS 203/204.
+- **Luki:**
+  1. **ML-KEM-768 z ziarna `(d, z)`** (`KeyGen_internal`, FIPS 203): brak w bezpiecznym API.
+     Potrzebne do X-Wing (klucz prywatny to 32-bajtowe ziarno), do deterministycznej pary
+     K-BACKUP z RRS (§3.2) i do wektorów ACVP `keyGen`.
+  2. **SHAKE256**: brak w bezpiecznym API. Potrzebne do rozwinięcia ziarna X-Wing.
+  3. **Podpis ML-DSA tylko randomizowany** (wariant „hedged”). Wektory ACVP `sigGen`
+     deterministycznego wariantu nie dadzą się odtworzyć; TA-01 dla ML-DSA opiera się na
+     wektorach `keyGen` (przez `from_seed`) i `sigVer`. Specyfikacja nie wymaga podpisu
+     deterministycznego, więc to nie jest luka funkcjonalna.
+  4. **X-Wing i HPKE z KEM X-Wing** nie istnieją w `aws-lc-rs`. Zostaną złożone w `ups-crypto`
+     z prymitywów biblioteki według specyfikacji X-Wing i RFC 9180, z ich wektorami (§4.4 pkt 1
+     dopuszcza konstrukcje wyłącznie w `ups-crypto`).
+- **Warianty uzupełnienia luk 1 i 2:**
+  - **A.** Cienka warstwa `unsafe` nad `aws-lc-sys` (`EVP_PKEY_keygen_deterministic`,
+    `EVP_shake256`, razem kilkadziesiąt linii) w osobnym małym crate, objęta testami KAT i
+    wyjątkiem w teście architektury. Wszystkie prymitywy pochodzą z AWS-LC.
+  - **B.** `sha3` i `ml-kem` z RustCrypto (czysty Rust, bez `unsafe`) tylko do wyprowadzenia
+    kluczy z ziarna; wynikowe surowe klucze są importowane do `aws-lc-rs`, który wykonuje
+    enkapsulację i dekapsulację. Dwie implementacje ML-KEM w aplikacji; `ml-kem` nie ma
+    publicznego audytu.
+  - **C.** Zgłoszenie do `aws-lc-rs` (publiczne `from_seed` dla ML-KEM i SHAKE) i tymczasowo A
+    albo B, usuwane po wydaniu.
+- **Rekomendacja:** C z A jako stanem przejściowym.
